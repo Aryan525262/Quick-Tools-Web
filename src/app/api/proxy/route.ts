@@ -1,4 +1,4 @@
-import { lookup as dnsLookup } from "node:dns/promises";
+import { resolve4 } from "node:dns/promises";
 import { isIP } from "node:net";
 import { request as httpRequest } from "node:http";
 import { request as httpsRequest } from "node:https";
@@ -16,8 +16,8 @@ type SafeTarget = {
   address: string;
 };
 
-function isPublicIpv4(address: string): boolean {
-  if (isIP(address) !== 4) return false;
+function isPublicIpv4(address: unknown): address is string {
+  if (typeof address !== "string" || isIP(address) !== 4) return false;
 
   const octets = address.split(".").map(Number);
   const [a, b, c] = octets;
@@ -105,12 +105,9 @@ async function validateAndResolveTarget(rawUrl: string): Promise<SafeTarget> {
     }
 
     try {
-      const records = await dnsLookup(hostname, {
-        all: true,
-        family: 4,
-        verbatim: true,
-      });
-      addresses = records.map((record) => record.address);
+      // resolve4 returns a plain string[] of A-record addresses. Using
+      // this explicit shape avoids relying on lookup()'s overloaded return type.
+      addresses = await resolve4(hostname);
     } catch {
       throw new Error("The hostname could not be resolved.");
     }
@@ -204,7 +201,17 @@ function performRequest(
       method,
       headers: { ...headers, "Accept-Encoding": "identity" },
       // Use the validated IP instead of allowing the HTTP client to resolve DNS again.
-      lookup: (_hostname, _options, callback) => callback(null, target.address, 4),
+      lookup: (_hostname, options, callback) => {
+        // Node may request all DNS results. In that mode the custom lookup
+        // callback must return an array of { address, family } objects.
+        // Returning a string in all-mode makes Node read address as undefined.
+        if (typeof options === "object" && options !== null && "all" in options && options.all) {
+          callback(null, [{ address: target.address, family: 4 }]);
+          return;
+        }
+
+        callback(null, target.address, 4);
+      },
     };
 
     const request = transport(target.url, options, (response) => {
