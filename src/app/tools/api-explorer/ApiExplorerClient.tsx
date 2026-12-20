@@ -29,17 +29,18 @@ interface AnalyzedField {
 const SAMPLE_RESPONSE = {
   status: "success",
   data: {
-    user_id: "usr_8f92a1",
-    full_name: "Aryan Oser",
-    avatar_url: "https://cdn.example.com/avatars/aryan.png",
-    email: "aryan@example.com",
-    role: "developer",
-    is_verified: true,
+    product_id: "prd_1024",
+    product_name: "Wireless Headphones",
+    category: "Electronics",
+    price: 2499,
+    currency: "INR",
+    in_stock: true,
+    rating: 4.5,
     created_at: "2026-01-15T09:30:00Z",
     metrics: {
-      total_projects: 14,
-      monthly_revenue_inr: 28500,
-      avg_response_ms: 142,
+      total_reviews: 128,
+      units_sold: 850,
+      average_delivery_days: 3,
     },
   },
 };
