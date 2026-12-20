@@ -127,6 +127,34 @@ async function validateAndResolveTarget(rawUrl: string): Promise<SafeTarget> {
   return { url, address: addresses[0] };
 }
 
+async function readLimitedBody(req: NextRequest): Promise<string> {
+  const reader = req.body?.getReader();
+  if (!reader) return "";
+
+  const chunks: Uint8Array[] = [];
+  let totalBytes = 0;
+
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+
+    totalBytes += value.byteLength;
+    if (totalBytes > MAX_PROXY_BODY_BYTES) {
+      await reader.cancel();
+      throw new Error("Proxy request is too large. Maximum size is 16 KB.");
+    }
+    chunks.push(value);
+  }
+
+  const body = new Uint8Array(totalBytes);
+  let offset = 0;
+  for (const chunk of chunks) {
+    body.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return new TextDecoder().decode(body);
+}
+
 function getSafeHeaders(input: unknown): Record<string, string> {
   if (input === undefined) return { Accept: "application/json" };
   if (!input || typeof input !== "object" || Array.isArray(input)) {
@@ -264,13 +292,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const rawBody = await req.text();
-    if (Buffer.byteLength(rawBody, "utf8") > MAX_PROXY_BODY_BYTES) {
-      return NextResponse.json(
-        { error: "Proxy request is too large. Maximum size is 16 KB." },
-        { status: 413, headers: { "Cache-Control": "no-store" } }
-      );
-    }
+    const rawBody = await readLimitedBody(req);
 
     let payload: unknown;
     try {
@@ -321,6 +343,13 @@ export async function POST(req: NextRequest) {
       }
     }
 
+    if (upstream.status === 304) {
+      return NextResponse.json(
+        { error: "The upstream API returned 304 Not Modified, which this proxy does not support." },
+        { status: 502, headers: { "Cache-Control": "no-store" } }
+      );
+    }
+
     if (upstream.status < 200 || upstream.status >= 300) {
       return NextResponse.json(
         {
@@ -346,7 +375,11 @@ export async function POST(req: NextRequest) {
           ? error.message
           : "Failed to fetch external API.";
 
-    const status = message.includes("too large") ? 413 : 400;
+    const status = message.includes("too large")
+      ? 413
+      : message === "Request timed out."
+        ? 504
+        : 400;
     return NextResponse.json(
       { error: message },
       { status, headers: { "Cache-Control": "no-store" } }
