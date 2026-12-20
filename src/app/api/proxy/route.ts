@@ -201,7 +201,17 @@ function performRequest(
       method,
       headers: { ...headers, "Accept-Encoding": "identity" },
       // Use the validated IP instead of allowing the HTTP client to resolve DNS again.
-      lookup: (_hostname, _options, callback) => callback(null, target.address, 4),
+      lookup: (_hostname, options, callback) => {
+        // Node may request all DNS results. In that mode the custom lookup
+        // callback must return an array of { address, family } objects.
+        // Returning a string in all-mode makes Node read address as undefined.
+        if (typeof options === "object" && options !== null && "all" in options && options.all) {
+          callback(null, [{ address: target.address, family: 4 }]);
+          return;
+        }
+
+        callback(null, target.address, 4);
+      },
     };
 
     const request = transport(target.url, options, (response) => {
