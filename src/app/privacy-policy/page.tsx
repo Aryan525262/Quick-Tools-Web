@@ -25,7 +25,7 @@ export default function PrivacyPolicyPage() {
       <section className="space-y-2 text-sm leading-relaxed text-slate-700">
         <h2 className="text-lg font-bold text-slate-900">2. API Explorer Requests</h2>
         <p>
-          When you use the live API request feature, the endpoint URL and any
+          When you use the live API request feature, the endpoint URL (including any query parameters) and any
           authentication headers you provide are sent to our server-side proxy.
           The proxy forwards the request to the API endpoint you selected and
           returns its response. This server-side step is needed to support APIs
