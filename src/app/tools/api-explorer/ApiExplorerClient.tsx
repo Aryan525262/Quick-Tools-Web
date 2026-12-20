@@ -283,7 +283,7 @@ export default function ApiExplorerClient() {
         </div>
         <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700">
           <KeyRound className="h-3.5 w-3.5 shrink-0" />
-          <span>API keys stay in your browser memory</span>
+          <span>API keys pass through our proxy to the API you choose</span>
         </span>
       </div>
 
