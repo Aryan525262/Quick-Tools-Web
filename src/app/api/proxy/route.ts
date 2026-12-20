@@ -204,7 +204,7 @@ function performRequest(
       port: target.url.port || undefined,
       path: `${target.url.pathname}${target.url.search}`,
       method,
-      headers,
+      headers: { ...headers, "Accept-Encoding": "identity" },
       // Use the validated IP instead of allowing the HTTP client to resolve DNS again.
       lookup: (_hostname, _options, callback) => callback(null, target.address, 4),
     };
