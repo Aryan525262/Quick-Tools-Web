@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Script from "next/script";
 import "./globals.css";
 import CurrentYear from "@/components/CurrentYear";
@@ -23,10 +24,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        {/* Replace ca-pub-XXXXXXXXXXXXXXXX with your AdSense Publisher ID */}
         {process.env.NODE_ENV === "production" && adClientId && (
-          <script
-            async
+          <Script
+            strategy="afterInteractive"
             src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adClientId}`}
             crossOrigin="anonymous"
           />
@@ -35,22 +35,22 @@ export default function RootLayout({
       <body className="min-h-screen bg-slate-50 text-slate-900 antialiased">
         <header className="border-b border-slate-200 bg-white">
           <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
-            <a
+            <Link
               href="/"
               className="text-xl font-bold tracking-tight text-indigo-600"
             >
               QuickTools<span className="text-slate-800">.dev</span>
-            </a>
+            </Link>
             <nav className="flex gap-6 text-sm font-medium text-slate-600">
-              <a href="/tools/json-formatter" className="hover:text-indigo-600">
+              <Link href="/tools/json-formatter" className="hover:text-indigo-600">
                 JSON Formatter
-              </a>
-              <a
+              </Link>
+              <Link
                 href="/tools/image-compressor"
                 className="hover:text-indigo-600"
               >
                 Image Compressor
-              </a>
+              </Link>
             </nav>
           </div>
         </header>
@@ -64,15 +64,15 @@ export default function RootLayout({
               browser.
             </p>
             <div className="flex gap-6 font-medium text-slate-600">
-              <a href="/about" className="hover:text-indigo-600">
+              <Link href="/about" className="hover:text-indigo-600">
                 About
-              </a>
-              <a href="/contact" className="hover:text-indigo-600">
+              </Link>
+              <Link href="/contact" className="hover:text-indigo-600">
                 Contact
-              </a>
-              <a href="/privacy-policy" className="hover:text-indigo-600">
+              </Link>
+              <Link href="/privacy-policy" className="hover:text-indigo-600">
                 Privacy Policy
-              </a>
+              </Link>
             </div>
           </div>
         </footer>
