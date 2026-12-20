@@ -207,7 +207,6 @@ function performRequest(
       headers,
       // Use the validated IP instead of allowing the HTTP client to resolve DNS again.
       lookup: (_hostname, _options, callback) => callback(null, target.address, 4),
-      servername: target.url.hostname,
     };
 
     const request = transport(target.url, options, (response) => {
@@ -266,7 +265,15 @@ async function requestWithSafeRedirects(
         throw new Error("The API exceeded the maximum of 3 redirects.");
       }
 
-      currentUrl = new URL(location, target.url).toString();
+      const redirectUrl = new URL(location, target.url);
+      if (redirectUrl.origin !== target.url.origin) {
+        if (headers.Authorization || headers["x-api-key"] || target.url.search) {
+          throw new Error("Cross-origin redirects are blocked when the request contains credentials or query parameters.");
+        }
+        delete headers.Authorization;
+        delete headers["x-api-key"];
+      }
+      currentUrl = redirectUrl.toString();
       if (response.status === 303 || ((response.status === 301 || response.status === 302) && currentMethod === "POST")) {
         currentMethod = "GET";
       }
