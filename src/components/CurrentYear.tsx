@@ -1,13 +1,6 @@
-"use client";
-
-import { useEffect, useState } from "react";
+// Update this value when the site is redeployed in a new calendar year.
+const CURRENT_YEAR = "2026";
 
 export default function CurrentYear() {
-  const [year, setYear] = useState<number>(2026);
-
-  useEffect(() => {
-    setYear(new Date().getFullYear());
-  }, []);
-
-  return <>{year}</>;
+  return <>{CURRENT_YEAR}</>;
 }
