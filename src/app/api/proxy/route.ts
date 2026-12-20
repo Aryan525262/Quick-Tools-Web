@@ -5,8 +5,6 @@ import { request as httpsRequest } from "node:https";
 import type { IncomingHttpHeaders, RequestOptions } from "node:http";
 import { NextRequest, NextResponse } from "next/server";
 
-export const runtime = "nodejs";
-
 const REQUEST_TIMEOUT_MS = 10_000;
 const MAX_PROXY_BODY_BYTES = 16 * 1024;
 const MAX_UPSTREAM_RESPONSE_BYTES = 1 * 1024 * 1024;
