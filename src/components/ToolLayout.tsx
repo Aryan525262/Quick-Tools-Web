@@ -100,7 +100,7 @@ export default function ToolLayout({
           </span>
         </div>
 
-        <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl md:text-4xl">
+        <h1 className="text-2xl font-extrabold tracking-tight text-slate-400 sm:text-3xl md:text-4xl">
           {title}
         </h1>
         <p className="max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base">
