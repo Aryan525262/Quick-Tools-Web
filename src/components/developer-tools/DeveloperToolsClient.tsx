@@ -568,7 +568,7 @@ export function SqlWorkspaceTool() {
           </div>
         </div>
         <p className="border-t border-slate-200 px-4 py-3 text-xs text-slate-700 dark:border-slate-700 dark:text-slate-300">
-          Try: <code className="rounded bg-slate-100 px-1.5 py-1 dark:bg-slate-800">SELECT name, salary FROM employees WHERE role = 'developer' ORDER BY salary DESC;</code>
+          Try: <code className="rounded bg-slate-100 px-1.5 py-1 dark:bg-slate-800">SELECT name, salary FROM employees WHERE role = &apos;developer&apos; ORDER BY salary DESC;</code>
         </p>
       </section>
       <Editor label="SQL query" value={query} onChange={setQuery} />
