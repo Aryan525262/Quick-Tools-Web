@@ -398,7 +398,7 @@ export function RegexPlaygroundTool() {
             {data.matches.map((m, i) => (
               <p key={i} className="border-b py-2 text-sm">
                 <code>{m[0]}</code>{" "}
-                <span className="text-xs text-slate-700 dark:text-slate-300 dark:text-slate-300">at {m.index}</span>
+                <span className="text-xs text-slate-700 dark:text-slate-300">at {m.index}</span>
                 {m.slice(1).map((g, j) => (
                   <span key={j} className="ml-2 text-xs text-slate-700 dark:text-slate-300">
                     Group {j + 1}: {g}
@@ -599,7 +599,7 @@ export function SqlWorkspaceTool() {
       )}
       {cols.length > 0 && (
         <div className="overflow-x-auto rounded-lg border border-slate-300 bg-white text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
-          <p className="p-3 text-xs text-slate-700 dark:text-slate-300 dark:text-slate-300">
+          <p className="p-3 text-xs text-slate-700 dark:text-slate-300">
             {rows.length} row(s) returned
           </p>
           <table className="w-full bg-white text-left text-sm text-slate-900 dark:bg-slate-900 dark:text-slate-100">
