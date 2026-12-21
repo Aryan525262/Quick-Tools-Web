@@ -16,7 +16,7 @@ function Editor({
 }) {
   return (
     <label className="block min-w-0 space-y-2">
-      <span className="text-sm font-semibold text-slate-700">{label}</span>
+      <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">{label}</span>
       <textarea
         spellCheck={false}
         rows={rows}
@@ -53,7 +53,7 @@ function Buttons({
     <div className="flex flex-wrap gap-2">
       <button
         onClick={() => copy(value)}
-        className="rounded-lg border px-3 py-2 text-sm font-semibold"
+        className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
       >
         Copy
       </button>
@@ -65,7 +65,7 @@ function Buttons({
       </button>
       <button
         onClick={clear}
-        className="rounded-lg border px-3 py-2 text-sm font-semibold"
+        className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
       >
         Reset
       </button>
@@ -163,7 +163,7 @@ const diff = useMemo(() => {
     .map((x) => `${x.type} ${x.path}: ${x.before} => ${x.after}`)
     .join("\n");
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 text-slate-900 dark:text-slate-100">
       <div className="grid gap-4 lg:grid-cols-2">
         <Editor label="Original JSON" value={a} onChange={setA} />
         <Editor label="Updated JSON" value={b} onChange={setB} />
@@ -182,9 +182,9 @@ const diff = useMemo(() => {
               Documents are identical.
             </p>
           ) : (
-            <div className="overflow-x-auto rounded-lg border">
-              <table className="w-full min-w-[580px] text-left text-sm">
-                <thead className="bg-slate-50">
+            <div className="overflow-x-auto rounded-lg border border-slate-300 bg-white text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
+              <table className="w-full min-w-[580px] bg-white text-left text-sm text-slate-900 dark:bg-slate-900 dark:text-slate-100">
+                <thead className="bg-slate-100 text-slate-900 dark:bg-slate-800 dark:text-slate-100">
                   <tr>
                     {["Type", "JSON path", "Before", "After"].map((h) => (
                       <th key={h} className="p-3">
@@ -284,13 +284,13 @@ export function CodeFormatterTool() {
     }
   };
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 text-slate-900 dark:text-slate-100">
       <label className="text-sm font-semibold">
         Language{" "}
         <select
           value={lang}
           onChange={(e) => setLang(e.target.value)}
-          className="ml-2 rounded-lg border p-2"
+          className="ml-2 rounded-lg border border-slate-300 bg-white p-2 text-slate-900 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
         >
           <option value="json">JSON</option>
           <option value="javascript">JavaScript / TypeScript (basic)</option>
@@ -356,14 +356,14 @@ export function RegexPlaygroundTool() {
     }
   }, [pattern, flags, input, replacement]);
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 text-slate-900 dark:text-slate-100">
       <div className="grid gap-3 sm:grid-cols-[1fr_160px]">
         <label className="space-y-1 text-sm font-semibold">
           Pattern
           <input
             value={pattern}
             onChange={(e) => setPattern(e.target.value)}
-            className="w-full rounded-lg border p-3 font-mono"
+            className="w-full rounded-lg border border-slate-300 bg-white p-3 font-mono text-slate-900 placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
           />
         </label>
         <label className="space-y-1 text-sm font-semibold">
@@ -371,7 +371,7 @@ export function RegexPlaygroundTool() {
           <input
             value={flags}
             onChange={(e) => setFlags(e.target.value)}
-            className="w-full rounded-lg border p-3 font-mono"
+            className="w-full rounded-lg border border-slate-300 bg-white p-3 font-mono text-slate-900 placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
           />
         </label>
       </div>
@@ -381,7 +381,7 @@ export function RegexPlaygroundTool() {
         <input
           value={replacement}
           onChange={(e) => setReplacement(e.target.value)}
-          className="w-full rounded-lg border p-3 font-mono"
+          className="w-full rounded-lg border border-slate-300 bg-white p-3 font-mono text-slate-900 placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
         />
       </label>
       {data.error ? (
@@ -398,9 +398,9 @@ export function RegexPlaygroundTool() {
             {data.matches.map((m, i) => (
               <p key={i} className="border-b py-2 text-sm">
                 <code>{m[0]}</code>{" "}
-                <span className="text-xs text-slate-500">at {m.index}</span>
+                <span className="text-xs text-slate-700 dark:text-slate-300">at {m.index}</span>
                 {m.slice(1).map((g, j) => (
-                  <span key={j} className="ml-2 text-xs text-slate-600">
+                  <span key={j} className="ml-2 text-xs text-slate-700 dark:text-slate-300">
                     Group {j + 1}: {g}
                   </span>
                 ))}
@@ -502,12 +502,75 @@ export function SqlWorkspaceTool() {
     .replace(/\b(SELECT|FROM|WHERE|ORDER BY|LIMIT)\b/gi, "\n$1")
     .trim();
   return (
-    <div className="space-y-4">
-      <p className="text-sm text-slate-600">
+    <div className="space-y-4 text-slate-900 dark:text-slate-100">
+      <p className="text-sm text-slate-700 dark:text-slate-300">
         Browser-only SQL learning sandbox. Sample table <code>employees</code>{" "}
         has four rows. Supports SELECT, one simple WHERE comparison, ORDER BY
         and LIMIT; this is not a full SQL engine.
       </p>
+      <section className="overflow-hidden rounded-xl border border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-900">
+        <div className="border-b border-slate-200 bg-slate-50 px-4 py-3 dark:border-slate-700 dark:bg-slate-800">
+          <h3 className="font-semibold text-slate-900 dark:text-slate-100">Example table: employees</h3>
+          <p className="mt-1 text-sm text-slate-700 dark:text-slate-300">
+            This is the sample data available to query. Use these exact column names in your SQL.
+          </p>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[620px] text-left text-sm text-slate-900 dark:text-slate-100">
+            <thead className="bg-slate-100 dark:bg-slate-800">
+              <tr>
+                {["Column", "Data type", "Example value", "Description"].map((heading) => (
+                  <th key={heading} className="px-3 py-2.5 font-semibold">{heading}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-200 dark:divide-slate-700">
+              {[
+                ["id", "INT", "1", "Unique employee ID"],
+                ["name", "VARCHAR", "Ava", "Employee name"],
+                ["role", "VARCHAR", "developer", "Job role"],
+                ["salary", "INT", "72000", "Annual salary (sample units)"],
+                ["active", "BOOLEAN", "true", "Whether the employee is active"],
+              ].map(([column, type, example, description]) => (
+                <tr key={column}>
+                  <td className="px-3 py-2 font-mono font-semibold">{column}</td>
+                  <td className="px-3 py-2">{type}</td>
+                  <td className="px-3 py-2 font-mono">{example}</td>
+                  <td className="px-3 py-2">{description}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="border-t border-slate-200 px-4 py-3 dark:border-slate-700">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300">Sample rows</p>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[480px] text-left text-sm text-slate-900 dark:text-slate-100">
+              <thead className="bg-slate-100 dark:bg-slate-800">
+                <tr>
+                  {["id", "name", "role", "salary", "active"].map((heading) => (
+                    <th key={heading} className="px-3 py-2 font-semibold">{heading}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-700">
+                {employees.map((employee) => (
+                  <tr key={employee.id}>
+                    <td className="px-3 py-2">{employee.id}</td>
+                    <td className="px-3 py-2">{employee.name}</td>
+                    <td className="px-3 py-2">{employee.role}</td>
+                    <td className="px-3 py-2">{employee.salary}</td>
+                    <td className="px-3 py-2">{String(employee.active)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p className="border-t border-slate-200 px-4 py-3 text-xs text-slate-700 dark:border-slate-700 dark:text-slate-300">
+          Try: <code className="rounded bg-slate-100 px-1.5 py-1 dark:bg-slate-800">SELECT name, salary FROM employees WHERE role = &apos;developer&apos; ORDER BY salary DESC;</code>
+        </p>
+      </section>
       <Editor label="SQL query" value={query} onChange={setQuery} />
       <div className="flex flex-wrap gap-2">
         <button
@@ -535,12 +598,12 @@ export function SqlWorkspaceTool() {
         </p>
       )}
       {cols.length > 0 && (
-        <div className="overflow-x-auto rounded-lg border">
-          <p className="p-3 text-xs text-slate-500">
+        <div className="overflow-x-auto rounded-lg border border-slate-300 bg-white text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
+          <p className="p-3 text-xs text-slate-700 dark:text-slate-300">
             {rows.length} row(s) returned
           </p>
-          <table className="w-full text-left text-sm">
-            <thead className="bg-slate-50">
+          <table className="w-full bg-white text-left text-sm text-slate-900 dark:bg-slate-900 dark:text-slate-100">
+            <thead className="bg-slate-100 text-slate-900 dark:bg-slate-800 dark:text-slate-100">
               <tr>
                 {cols.map((c) => (
                   <th key={c} className="p-3">
@@ -626,8 +689,8 @@ export function GitignoreGeneratorTool() {
     .map((x) => x.content.trim())
     .join("\n\n");
   return (
-    <div className="space-y-4">
-      <p className="text-sm text-slate-600">
+    <div className="space-y-4 text-slate-900 dark:text-slate-100">
+      <p className="text-sm text-slate-700 dark:text-slate-300">
         Select project technologies and environments. Review generated patterns
         before committing the file.
       </p>
@@ -678,14 +741,14 @@ export function ReadmeGeneratorTool() {
       "\n",
     )}\n\n## Getting Started\n\n### Installation\n\n\`\`\`bash\n${install}\n\`\`\`\n\n### Run locally\n\n\`\`\`bash\n${run}\n\`\`\`\n\n## License\n\n${license}\n\n## Repository\n\n${repo}\n`;
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 text-slate-900 dark:text-slate-100">
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="space-y-1 text-sm font-semibold">
           Project name
           <input
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full rounded-lg border p-2.5"
+            className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-slate-900 placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
           />
         </label>
         <label className="space-y-1 text-sm font-semibold">
@@ -693,7 +756,7 @@ export function ReadmeGeneratorTool() {
           <input
             value={license}
             onChange={(e) => setLicense(e.target.value)}
-            className="w-full rounded-lg border p-2.5"
+            className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-slate-900 placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
           />
         </label>
       </div>
@@ -703,7 +766,7 @@ export function ReadmeGeneratorTool() {
           rows={2}
           value={desc}
           onChange={(e) => setDesc(e.target.value)}
-          className="w-full rounded-lg border p-3"
+          className="w-full rounded-lg border border-slate-300 bg-white p-3 text-slate-900 placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
         />
       </label>
       <label className="block space-y-1 text-sm font-semibold">
@@ -721,7 +784,7 @@ export function ReadmeGeneratorTool() {
           <input
             value={install}
             onChange={(e) => setInstall(e.target.value)}
-            className="w-full rounded-lg border p-2.5 font-mono text-sm"
+            className="w-full rounded-lg border border-slate-300 bg-white p-2.5 font-mono text-sm text-slate-900 placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
           />
         </label>
         <label className="space-y-1 text-sm font-semibold">
@@ -729,7 +792,7 @@ export function ReadmeGeneratorTool() {
           <input
             value={run}
             onChange={(e) => setRun(e.target.value)}
-            className="w-full rounded-lg border p-2.5 font-mono text-sm"
+            className="w-full rounded-lg border border-slate-300 bg-white p-2.5 font-mono text-sm text-slate-900 placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
           />
         </label>
       </div>
@@ -738,7 +801,7 @@ export function ReadmeGeneratorTool() {
         <input
           value={repo}
           onChange={(e) => setRepo(e.target.value)}
-          className="w-full rounded-lg border p-2.5"
+          className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-slate-900 placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
         />
       </label>
       <div className="flex flex-wrap items-center justify-between gap-2">
