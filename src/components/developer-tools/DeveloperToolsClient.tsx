@@ -53,13 +53,13 @@ function Buttons({
     <div className="flex flex-wrap gap-2">
       <button
         onClick={() => copy(value)}
-        className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
+        className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700 dark:focus:ring-offset-slate-950"
       >
         Copy
       </button>
       <button
         onClick={() => download(name, value)}
-        className="rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white"
+        className="rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
       >
         Download
       </button>
@@ -198,10 +198,10 @@ const diff = useMemo(() => {
                     <tr key={i}>
                       <td className="p-3 font-semibold">{x.type}</td>
                       <td className="p-3 font-mono text-xs">{x.path}</td>
-                      <td className="p-3 font-mono text-xs text-rose-700">
+                      <td className="p-3 font-mono text-xs text-rose-700 dark:text-rose-300">
                         {x.before}
                       </td>
-                      <td className="p-3 font-mono text-xs text-emerald-700">
+                      <td className="p-3 font-mono text-xs text-emerald-700 dark:text-emerald-300">
                         {x.after}
                       </td>
                     </tr>
@@ -301,7 +301,7 @@ export function CodeFormatterTool() {
       <Editor label="Source code" value={code} onChange={setCode} />
       <button
         onClick={format}
-        className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white"
+        className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
       >
         Format code
       </button>
@@ -393,10 +393,10 @@ export function RegexPlaygroundTool() {
           <p className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800">
             {data.matches.length} match(es)
           </p>
-          <div className="rounded-lg border p-3">
+          <div className="rounded-lg border border-slate-300 bg-white p-3 text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
             <h3 className="mb-2 font-semibold">Capture groups</h3>
             {data.matches.map((m, i) => (
-              <p key={i} className="border-b py-2 text-sm">
+              <p key={i} className="border-b border-slate-200 py-2 text-sm dark:border-slate-700">
                 <code>{m[0]}</code>{" "}
                 <span className="text-xs text-slate-700 dark:text-slate-300">at {m.index}</span>
                 {m.slice(1).map((g, j) => (
@@ -581,13 +581,13 @@ export function SqlWorkspaceTool() {
         </button>
         <button
           onClick={() => setQuery(formatted)}
-          className="rounded-lg border px-3 py-2 text-sm"
+          className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
         >
           Format SQL
         </button>
         <button
           onClick={() => setQuery("SELECT * FROM employees;")}
-          className="rounded-lg border px-3 py-2 text-sm"
+          className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
         >
           Sample query
         </button>
@@ -695,7 +695,7 @@ export function GitignoreGeneratorTool() {
         before committing the file.
       </p>
       {presets.map((g) => (
-        <fieldset key={g.group} className="rounded-lg border p-4">
+        <fieldset key={g.group} className="rounded-lg border border-slate-300 bg-white p-4 text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
           <legend className="px-1 text-sm font-bold">{g.group}</legend>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {g.items.map((x) => (
@@ -775,7 +775,7 @@ export function ReadmeGeneratorTool() {
           rows={4}
           value={features}
           onChange={(e) => setFeatures(e.target.value)}
-          className="w-full rounded-lg border p-3 font-mono text-sm"
+          className="w-full rounded-lg border border-slate-300 bg-white p-3 font-mono text-sm text-slate-900 placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-400"
         />
       </label>
       <div className="grid gap-3 sm:grid-cols-2">
@@ -816,7 +816,7 @@ export function ReadmeGeneratorTool() {
           }}
         />
       </div>
-      <pre className="max-h-[420px] overflow-auto whitespace-pre-wrap rounded-lg border bg-slate-50 p-4 text-sm leading-6">
+      <pre className="max-h-[420px] overflow-auto whitespace-pre-wrap rounded-lg border border-slate-300 bg-slate-50 p-4 text-sm leading-6 text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
         {output}
       </pre>
     </div>
