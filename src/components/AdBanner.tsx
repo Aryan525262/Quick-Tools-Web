@@ -54,7 +54,7 @@ export default function AdBanner({
   if (process.env.NODE_ENV !== "production") {
     return (
       <div
-        className={\`my-5 flex w-full items-center justify-center rounded-xl border border-dashed border-indigo-300 bg-indigo-50/70 px-4 text-center text-xs font-medium text-indigo-700 \${minHeight} \${className}\`}
+        className={\`my-5 flex w-full items-center justify-center rounded-xl border border-dashed border-indigo-300 bg-indigo-50/70 px-4 text-center text-xs font-medium text-indigo-700 ${minHeight} ${className}\`}
         aria-label={placement + " development preview"}
       >
         {placement} · Ad slot preview
@@ -65,7 +65,7 @@ export default function AdBanner({
   if (!ADSENSE_CLIENT_ID || !dataAdSlot) return null;
 
   return (
-    <div className={\`my-5 w-full overflow-hidden rounded-xl \${minHeight} \${className}\`}>
+    <div className={\`my-5 w-full overflow-hidden rounded-xl ${minHeight} ${className}\`}>
       <p className="mb-1 text-center text-[10px] font-medium uppercase tracking-wider text-slate-400">
         Advertisement
       </p>
