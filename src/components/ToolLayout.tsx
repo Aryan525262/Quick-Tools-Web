@@ -176,7 +176,7 @@ export default function ToolLayout({
       {/* Related Tools Internal Linking */}
       {relatedTools.length > 0 && (
         <section className="space-y-4">
-          <h2 className="text-lg font-bold text-slate-900 sm:text-xl">
+          <h2 className="text-lg font-bold text-slate-200 sm:text-xl">
             Related Free Tools
           </h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
