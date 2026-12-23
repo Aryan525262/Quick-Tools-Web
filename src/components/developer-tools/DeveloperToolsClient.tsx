@@ -15,8 +15,8 @@ function Editor({
   rows?: number;
 }) {
   return (
-    <label className="block min-w-0 space-y-2">
-      <span className="text-sm font-semibold dark:text-slate-900 text-slate-100">{label}</span>
+    <label className="block min-w-0 space-y-2 text-slate-950 dark:text-white">
+      <span className="text-sm font-bold text-slate-950 dark:text-white">{label}</span>
       <textarea
         spellCheck={false}
         rows={rows}
@@ -164,7 +164,7 @@ const diff = useMemo(() => {
     .join("\n");
   return (
     <div className="space-y-4 text-slate-900 dark:text-slate-100">
-      <div className="grid gap-4 lg:grid-cols-2 [&_label]:text-sky-600">
+      <div className="grid gap-4 lg:grid-cols-2">
         <Editor label="Original JSON" value={a} onChange={setA} />
         <Editor label="Updated JSON" value={b} onChange={setB} />
       </div>
@@ -174,7 +174,7 @@ const diff = useMemo(() => {
         </p>
       ) : (
         <>
-          <p className="text-sm font-semibold text-slate-900">
+          <p className="text-sm font-semibold text-slate-950 dark:text-white">
             {diff.out.length} difference(s) found
           </p>
           {diff.out.length === 0 ? (
@@ -285,7 +285,7 @@ export function CodeFormatterTool() {
   };
   return (
     <div className="space-y-4 text-slate-900 dark:text-slate-100">
-      <label className="text-sm font-semibold dark:text-slate-800 text-slate-300">
+      <label className="text-sm font-semibold text-slate-950 dark:text-white">
         Language{" "}
         <select
           value={lang}
@@ -358,7 +358,7 @@ export function RegexPlaygroundTool() {
   return (
     <div className="space-y-4 text-slate-900 dark:text-slate-100">
       <div className="grid gap-3 sm:grid-cols-[1fr_160px]">
-        <label className="space-y-1 text-sm font-semibold dark:text-slate-800 text-slate-300">
+        <label className="space-y-1 text-sm font-semibold text-slate-950 dark:text-white">
           Pattern
           <input
             value={pattern}
@@ -366,7 +366,7 @@ export function RegexPlaygroundTool() {
             className="w-full rounded-lg border border-slate-300 bg-white p-3 font-mono text-slate-900 placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
           />
         </label>
-        <label className="space-y-1 text-sm font-semibold dark:text-slate-800 text-slate-300">
+        <label className="space-y-1 text-sm font-semibold text-slate-950 dark:text-white">
           Flags
           <input
             value={flags}
@@ -376,7 +376,7 @@ export function RegexPlaygroundTool() {
         </label>
       </div>
       <Editor label="Test text" value={input} onChange={setInput} />
-      <label className="block space-y-1 text-sm font-semibold dark:text-slate-800 text-slate-300">
+      <label className="block space-y-1 text-sm font-semibold text-slate-950 dark:text-white">
         Replacement
         <input
           value={replacement}
@@ -502,8 +502,8 @@ export function SqlWorkspaceTool() {
     .replace(/\b(SELECT|FROM|WHERE|ORDER BY|LIMIT)\b/gi, "\n$1")
     .trim();
   return (
-    <div className="space-y-4 dark:text-slate-900 text-slate-300">
-      <p className="text-sm dark:text-slate-800 text-slate-300">
+    <div className="space-y-4 text-slate-900 dark:text-slate-100">
+      <p className="text-sm text-slate-700 dark:text-slate-300">
         Browser-only SQL learning sandbox. Sample table <code>employees</code>{" "}
         has four rows. Supports SELECT, one simple WHERE comparison, ORDER BY
         and LIMIT; this is not a full SQL engine.
@@ -511,7 +511,7 @@ export function SqlWorkspaceTool() {
       <section className="overflow-hidden rounded-xl border border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-900">
         <div className="border-b border-slate-200 bg-slate-50 px-4 py-3 dark:border-slate-700 dark:bg-slate-800">
           <h3 className="font-semibold text-slate-900 dark:text-slate-100">Example table: employees</h3>
-          <p className="mt-1 text-sm text-slate-800 dark:text-slate-300">
+          <p className="mt-1 text-sm text-slate-700 dark:text-slate-300">
             This is the sample data available to query. Use these exact column names in your SQL.
           </p>
         </div>
@@ -689,32 +689,30 @@ export function GitignoreGeneratorTool() {
     .map((x) => x.content.trim())
     .join("\n\n");
   return (
-    <div className="space-y-4 dark:text-slate-900 text-slate-100">
-      <p className="text-sm dark:text-slate-700 text-slate-300">
+    <div className="space-y-4 text-slate-900 dark:text-slate-100">
+      <p className="text-sm text-slate-700 dark:text-slate-300">
         Select project technologies and environments. Review generated patterns
         before committing the file.
       </p>
       {presets.map((g) => (
-        <fieldset key={g.group} className="rounded-lg border border-slate-300 bg-white p-4 text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 ">
-          <div className="py-1">
-            <legend className="my-2 text-sm font-bold">{g.group}</legend>
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 ">
-                {g.items.map((x) => (
-                <label key={x.key} className="flex items-center gap-2 text-sm">
-                    <input
-                    type="checkbox"
-                    checked={selected.includes(x.key)}
-                    onChange={() => toggle(x.key)}
-                    className="accent-indigo-600"
-                    />
-                    {x.label}
-                </label>
-                ))}
-            </div>
+        <fieldset key={g.group} className="rounded-lg border border-slate-300 bg-white p-4 text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
+          <legend className="px-1 text-sm font-bold">{g.group}</legend>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {g.items.map((x) => (
+              <label key={x.key} className="flex items-center gap-2 text-sm font-medium text-slate-950 dark:text-white">
+                <input
+                  type="checkbox"
+                  checked={selected.includes(x.key)}
+                  onChange={() => toggle(x.key)}
+                  className="accent-indigo-600"
+                />
+                {x.label}
+              </label>
+            ))}
           </div>
         </fieldset>
       ))}
-      <h3 className="font-semibold dark:text-slate-800 text-slate-300">Generated .gitignore</h3>
+      <h3 className="font-semibold">Generated .gitignore</h3>
       <pre className="max-h-80 overflow-auto rounded-lg bg-slate-950 p-4 text-xs leading-6 text-white">
         {output || "# Select presets above"}
       </pre>
@@ -745,7 +743,7 @@ export function ReadmeGeneratorTool() {
   return (
     <div className="space-y-4 text-slate-900 dark:text-slate-100">
       <div className="grid gap-3 sm:grid-cols-2">
-        <label className="space-y-1 text-sm text-slate-900 font-semibold">
+        <label className="space-y-1 text-sm font-semibold text-slate-950 dark:text-white">
           Project name
           <input
             value={name}
@@ -753,7 +751,7 @@ export function ReadmeGeneratorTool() {
             className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-slate-900 placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
           />
         </label>
-        <label className="space-y-1 text-slate-900 text-sm font-semibold">
+        <label className="space-y-1 text-sm font-semibold text-slate-950 dark:text-white">
           License
           <input
             value={license}
@@ -762,7 +760,7 @@ export function ReadmeGeneratorTool() {
           />
         </label>
       </div>
-      <label className="block space-y-1 text-slate-900 text-sm font-semibold">
+      <label className="block space-y-1 text-sm font-semibold text-slate-950 dark:text-white">
         Description
         <textarea
           rows={2}
@@ -771,7 +769,7 @@ export function ReadmeGeneratorTool() {
           className="w-full rounded-lg border border-slate-300 bg-white p-3 text-slate-900 placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
         />
       </label>
-      <label className="block space-y-1 text-slate-900 text-sm font-semibold">
+      <label className="block space-y-1 text-sm font-semibold text-slate-950 dark:text-white">
         Features (one per line)
         <textarea
           rows={4}
@@ -781,7 +779,7 @@ export function ReadmeGeneratorTool() {
         />
       </label>
       <div className="grid gap-3 sm:grid-cols-2">
-        <label className="space-y-1 text-slate-900 text-sm font-semibold">
+        <label className="space-y-1 text-sm font-semibold text-slate-950 dark:text-white">
           Install command
           <input
             value={install}
@@ -789,7 +787,7 @@ export function ReadmeGeneratorTool() {
             className="w-full rounded-lg border border-slate-300 bg-white p-2.5 font-mono text-sm text-slate-900 placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
           />
         </label>
-        <label className="space-y-1 text-slate-900 text-sm font-semibold">
+        <label className="space-y-1 text-sm font-semibold text-slate-950 dark:text-white">
           Run command
           <input
             value={run}
@@ -798,7 +796,7 @@ export function ReadmeGeneratorTool() {
           />
         </label>
       </div>
-      <label className="block space-y-1 text-slate-900 text-sm font-semibold">
+      <label className="block space-y-1 text-sm font-semibold text-slate-950 dark:text-white">
         Repository URL
         <input
           value={repo}
@@ -807,7 +805,7 @@ export function ReadmeGeneratorTool() {
         />
       </label>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="font-semibold text-slate-900">README preview</h3>
+        <h3 className="font-semibold">README preview</h3>
         <Buttons
           value={output}
           name="README.md"
