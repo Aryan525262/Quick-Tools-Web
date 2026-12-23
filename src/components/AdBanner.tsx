@@ -28,7 +28,7 @@ export default function AdBanner({
   className = "",
 }: AdBannerProps) {
   const pathname = usePathname();
-  const insRef = useRef<HTMLElement>(null);
+  const insRef = useRef<HTMLModElement>(null);
   const requestedRef = useRef("");
 
   const requestKey = pathname + ":" + dataAdSlot;
