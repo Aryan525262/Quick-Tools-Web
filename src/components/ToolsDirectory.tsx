@@ -1,6 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
+import AdBanner from "@/components/AdBanner";
+import { AD_SLOTS } from "@/lib/ads";
 import Link from "next/link";
 import { ArrowRight, Globe, Search, ShieldCheck, X } from "lucide-react";
 import { TOOLS_REGISTRY, ToolMetadata } from "@/lib/tools-registry";
@@ -39,7 +41,7 @@ export default function ToolsDirectory() {
   };
 
   return (
-    <div className="space-y-8">
+    <div id="tools" className="space-y-8">
       {/* Hero Section */}
       <section className="rounded-2xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-slate-900 px-6 py-12 text-center text-white shadow-md sm:px-12">
         <div className="mx-auto inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3.5 py-1 text-xs font-medium text-indigo-100 backdrop-blur-xs">
@@ -116,11 +118,11 @@ export default function ToolsDirectory() {
         </div>
       ) : (
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-2">
-          {filteredTools.map((tool) => {
+          {filteredTools.map((tool, index) => {
             const isProxyTool = tool.processingMode === "proxy";
             return (
+              <Fragment key={tool.slug}>
               <Link
-                key={tool.slug}
                 href={`/tools/${tool.slug}`}
                 className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 shadow-xs transition hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-md"
               >
@@ -155,6 +157,17 @@ export default function ToolsDirectory() {
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </div>
               </Link>
+              {index === 5 && selectedCategory === "All" && !searchQuery.trim() && (
+                <div className="col-span-full">
+                  <AdBanner
+                    dataAdSlot={AD_SLOTS.homeFeed}
+                    dataAdFormat="auto"
+                    placement="Between tool cards"
+                    minHeight="min-h-[120px]"
+                  />
+                </div>
+              )}
+              </Fragment>
             );
           })}
         </div>

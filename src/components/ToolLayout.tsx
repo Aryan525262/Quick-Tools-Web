@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight, ChevronRight, ShieldCheck, Globe } from "lucide-react";
 import AdBanner from "./AdBanner";
+import { AD_SLOTS } from "@/lib/ads";
 import { getRelatedTools, getToolBySlug } from "@/lib/tools-registry";
 
 export interface FAQItem {
@@ -108,19 +109,41 @@ export default function ToolLayout({
         </p>
       </header>
 
-      {/* Main Interactive Tool Area */}
-      <section className="w-full overflow-x-auto rounded-xl border border-slate-200 bg-white p-3 shadow-sm sm:p-5 lg:p-6">
-        <div className="min-w-0 w-full">{children}</div>
-      </section>
+      {/* Responsive banner above the tool workspace */}
+      <AdBanner
+        dataAdSlot={AD_SLOTS.toolTop}
+        dataAdFormat="horizontal"
+        placement="Tool page top banner"
+        minHeight="min-h-[90px] sm:min-h-[100px]"
+      />
 
-      {/* Primary Horizontal Ad Unit Below Tool Workspace */}
-      <div className="w-full overflow-hidden">
-        <AdBanner
-          dataAdSlot={adSlotId}
-          dataAdFormat="horizontal"
-          minHeight="min-h-[90px] sm:min-h-[100px]"
-        />
+      {/* Tool workspace with an optional desktop-only ad rail */}
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_300px]">
+        <section className="w-full min-w-0 overflow-x-auto rounded-xl border border-slate-200 bg-white p-3 shadow-sm sm:p-5 lg:p-6">
+          <div className="min-w-0 w-full">{children}</div>
+        </section>
+        {AD_SLOTS.toolSidebar && (
+          <aside className="hidden xl:block" aria-label="Advertisement">
+            <div className="sticky top-24 rounded-xl border border-slate-200 bg-white p-3">
+              <AdBanner
+                dataAdSlot={AD_SLOTS.toolSidebar}
+                dataAdFormat="rectangle"
+                placement="Desktop sidebar"
+                minHeight="min-h-[250px]"
+                className="my-0"
+              />
+            </div>
+          </aside>
+        )}
       </div>
+
+      {/* Responsive display unit after the interactive workspace */}
+      <AdBanner
+        dataAdSlot={AD_SLOTS.toolBottom}
+        dataAdFormat="horizontal"
+        placement="Below tool workspace"
+        minHeight="min-h-[90px] sm:min-h-[100px]"
+      />
 
       {/* SEO Content & Usage Guide */}
       <section className="grid grid-cols-1 gap-6 rounded-xl border border-slate-200 bg-white p-4 sm:gap-8 sm:p-6 lg:grid-cols-2 lg:p-8">
@@ -135,6 +158,13 @@ export default function ToolLayout({
               </li>
             ))}
           </ol>
+
+          <AdBanner
+            dataAdSlot={AD_SLOTS.toolGuide}
+            dataAdFormat="auto"
+            placement="Within the tool guide"
+            minHeight="min-h-[120px]"
+          />
 
           {isProxyTool ? (
             <div className="rounded-lg border border-amber-200 bg-amber-50 p-3.5 text-xs leading-relaxed text-amber-900 sm:p-4 sm:text-sm">
@@ -172,6 +202,13 @@ export default function ToolLayout({
           </div>
         </div>
       </section>
+
+      <AdBanner
+        dataAdSlot={AD_SLOTS.toolMultiplex}
+        dataAdFormat="autorelaxed"
+        placement="Related content recommendations"
+        minHeight="min-h-[250px]"
+      />
 
       {/* Related Tools Internal Linking */}
       {relatedTools.length > 0 && (
